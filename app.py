@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request
 import pickle
 import pandas as pd
-from utils.explain import generate_eligibility_explanation
+from explain import generate_eligibility_explanation
 
 app = Flask(__name__)
 
