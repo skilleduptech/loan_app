@@ -1,23 +1,25 @@
 from flask import Flask, render_template, request
 import pickle
 import pandas as pd
+import os
 from explain import generate_eligibility_explanation
 
 app = Flask(__name__)
 
-# Load trained model
-with open("model/model_pipeline.pkl", "rb") as f:
+# ---------- Load model safely ----------
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "model", "model_pipeline.pkl")
+
+with open(MODEL_PATH, "rb") as f:
     model = pickle.load(f)
 
-# Home Page
+# ---------- Routes ----------
 @app.route("/")
 def index():
     return render_template("index.html")
 
-# Prediction API
 @app.route("/predict", methods=["POST"])
 def predict():
-    # Collect all form data
     form_data = {
         "age": int(request.form["age"]),
         "occupation_status": request.form["occupation_status"],
@@ -39,14 +41,15 @@ def predict():
         "payment_to_income_ratio": float(request.form["payment_to_income_ratio"])
     }
 
-    # Prepare data for model
     df = pd.DataFrame([form_data])
 
-    # Model prediction
     prediction = model.predict(df)[0]
-    proba = model.predict_proba(df)[0][1]
 
-    # Generate human-readable explanations
+    if hasattr(model, "predict_proba"):
+        proba = model.predict_proba(df)[0][1]
+    else:
+        proba = 0.0
+
     explanation = generate_eligibility_explanation(form_data, prediction)
 
     return render_template(
@@ -58,4 +61,4 @@ def predict():
     )
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=10000)
