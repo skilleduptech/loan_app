@@ -1,0 +1,56 @@
+body {
+    font-family: Arial;
+    background: #f4f6f8;
+    text-align: center;
+}
+
+.hero {
+    padding: 80px;
+    background: linear-gradient(135deg, #004aad, #00c6ff);
+    color: white;
+}
+
+button {
+    padding: 12px 30px;
+    background: #ffb703;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.form-section {
+    margin-top: 40px;
+}
+
+.hidden {
+    display: none;
+}
+
+.card {
+    background: white;
+    width: 300px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+table {
+    margin: auto;
+    border-collapse: collapse;
+}
+
+td, th {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.result-card {
+    margin-top: 20px;
+    font-weight: bold;
+}

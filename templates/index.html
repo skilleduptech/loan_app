@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Approval System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<section class="hero">
+    <h1>Empowering Your Financial Future</h1>
+    <p>Fast, Secure & AI-Driven Loan Approval</p>
+    <button onclick="showForm()">Check Eligibility</button>
+</section>
+
+<section id="formSection" class="form-section hidden">
+    <form action="/predict" method="POST" class="card">
+        <h2>Loan Application</h2>
+
+        <!-- Numeric Inputs -->
+        <input type="number" name="age" placeholder="Age" required>
+        <input type="text" name="occupation_status" placeholder="Occupation Status" required>
+        <input type="number" step="0.1" name="years_employed" placeholder="Years Employed" required>
+        <input type="number" step="0.01" name="annual_income" placeholder="Annual Income" required>
+        <input type="number" step="0.01" name="credit_score" placeholder="Credit Score" required>
+        <input type="number" step="0.01" name="credit_history_years" placeholder="Credit History (Years)" required>
+        <input type="number" step="0.01" name="savings_assets" placeholder="Savings Assets" required>
+        <input type="number" step="0.01" name="current_debt" placeholder="Current Debt" required>
+        <input type="number" name="defaults_on_file" placeholder="Defaults on File" required>
+        <input type="number" name="delinquencies_last_2yrs" placeholder="Delinquencies Last 2 Years" required>
+        <input type="number" name="derogatory_marks" placeholder="Derogatory Marks" required>
+
+        <!-- Categorical Inputs -->
+        <input type="text" name="product_type" placeholder="Product Type" required>
+        <input type="text" name="loan_intent" placeholder="Loan Intent" required>
+
+        <!-- Numeric Inputs -->
+        <input type="number" step="0.01" name="loan_amount" placeholder="Loan Amount" required>
+        <input type="number" step="0.01" name="interest_rate" placeholder="Interest Rate (%)" required>
+        <input type="number" step="0.01" name="debt_to_income_ratio" placeholder="Debt to Income Ratio" required>
+        <input type="number" step="0.01" name="loan_to_income_ratio" placeholder="Loan to Income Ratio" required>
+        <input type="number" step="0.01" name="payment_to_income_ratio" placeholder="Payment to Income Ratio" required>
+
+        <button type="submit">Submit</button>
+    </form>
+</section>
+
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

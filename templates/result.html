@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Result</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<h2>Loan Eligibility Result</h2>
+
+<table>
+    <tr><th>Age</th><td>{{ data.age }}</td></tr>
+    <tr><th>Occupation Status</th><td>{{ data.occupation_status }}</td></tr>
+    <tr><th>Years Employed</th><td>{{ data.years_employed }}</td></tr>
+    <tr><th>Annual Income</th><td>{{ data.annual_income }}</td></tr>
+    <tr><th>Credit Score</th><td>{{ data.credit_score }}</td></tr>
+    <tr><th>Credit History (Years)</th><td>{{ data.credit_history_years }}</td></tr>
+    <tr><th>Savings Assets</th><td>{{ data.savings_assets }}</td></tr>
+    <tr><th>Current Debt</th><td>{{ data.current_debt }}</td></tr>
+    <tr><th>Defaults on File</th><td>{{ data.defaults_on_file }}</td></tr>
+    <tr><th>Delinquencies Last 2 Years</th><td>{{ data.delinquencies_last_2yrs }}</td></tr>
+    <tr><th>Derogatory Marks</th><td>{{ data.derogatory_marks }}</td></tr>
+    <tr><th>Product Type</th><td>{{ data.product_type }}</td></tr>
+    <tr><th>Loan Intent</th><td>{{ data.loan_intent }}</td></tr>
+    <tr><th>Loan Amount</th><td>{{ data.loan_amount }}</td></tr>
+    <tr><th>Interest Rate (%)</th><td>{{ data.interest_rate }}</td></tr>
+    <tr><th>Debt to Income Ratio</th><td>{{ data.debt_to_income_ratio }}</td></tr>
+    <tr><th>Loan to Income Ratio</th><td>{{ data.loan_to_income_ratio }}</td></tr>
+    <tr><th>Payment to Income Ratio</th><td>{{ data.payment_to_income_ratio }}</td></tr>
+    <tr><th>Approval Probability</th><td>{{ probability }}%</td></tr>
+</table>
+
+<h3>Decision: {{ eligibility }}</h3>
+
+{% if reasons %}
+<h4>Reasons</h4>
+<ul>
+    {% for reason in reasons %}
+        <li>{{ reason }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+<div class="card result-card">
+{% if eligibility == "Eligible" %}
+    <p>🎉 Our team will contact you shortly to process your loan.</p>
+{% else %}
+    <p>❌ Thank you. You are not eligible currently. Please apply again after 2 months.</p>
+{% endif %}
+</div>
+
+</body>
+</html>
+
